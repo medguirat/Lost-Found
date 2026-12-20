@@ -13,3 +13,5 @@
 **Q4.** The gallery is granted by the user when selecting existing photos, while the camera captures new private sensor data. The app requests camera permission explicitly with `requestCameraPermissionsAsync()` so it can access the device camera.
 
 **Q5.** The first number in `latitude, longitude` is the latitude and the second is the longitude. Latitude measures north-south position; longitude measures east-west position.
+
+**Q6.** The share sheet offers apps available on the device that accept text sharing, such as Messages, email, WhatsApp, Bluetooth, or another installed sharing app. An item without a location has no `latitude` and `longitude`, so the app does not render the map link.
