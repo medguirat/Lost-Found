@@ -11,3 +11,5 @@
 **Q3.** `result.canceled` is `true` if the gallery closes without choosing a photo. If an image is selected, it is `false`.
 
 **Q4.** The gallery is granted by the user when selecting existing photos, while the camera captures new private sensor data. The app requests camera permission explicitly with `requestCameraPermissionsAsync()` so it can access the device camera.
+
+**Q5.** The first number in `latitude, longitude` is the latitude and the second is the longitude. Latitude measures north-south position; longitude measures east-west position.
