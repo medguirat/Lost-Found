@@ -12,12 +12,19 @@ import {
 import ItemCard from '@/components/ItemCard';
 import { useItems } from '@/context/ItemsContext';
 export default function Index() {
-const { items } = useItems();
+const { items, loaded } = useItems();
 const [search, setSearch] = useState('');
 const waiting = items.filter((item) => !item.claimed).length;
 const filteredItems = items.filter((item) =>
 item.title.toLowerCase().includes(search.toLowerCase()),
 );
+if (!loaded) {
+return (
+<View style={styles.screen}>
+<Text>Loading...</Text>
+</View>
+);
+}
 return (
 <View style={styles.screen}>
 <Text style={styles.count}>
