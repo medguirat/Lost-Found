@@ -1,25 +1,44 @@
 import { Link } from 'expo-router';
-import { FlatList, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import {
+  FlatList,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import ItemCard from '@/components/ItemCard';
 import { useItems } from '@/context/ItemsContext';
 export default function Index() {
 const { items } = useItems();
+const [search, setSearch] = useState('');
 const waiting = items.filter((item) => !item.claimed).length;
+const filteredItems = items.filter((item) =>
+item.title.toLowerCase().includes(search.toLowerCase()),
+);
 return (
 <View style={styles.screen}>
 <Text style={styles.count}>
 {items.length} items reported · {waiting} still waiting for their owner
 </Text>
+<TextInput
+style={styles.search}
+placeholder="Search by item title"
+value={search}
+onChangeText={setSearch}
+/>
 <Link href="/add" asChild>
 <Pressable style={styles.button}>
 <Text style={styles.buttonText}>+ Report an item</Text>
 </Pressable>
 </Link>
 <FlatList
-data={items}
+data={filteredItems}
 keyExtractor={(item) => item.id}
 renderItem={({ item }) => (
-<Link href={{ pathname: '/item/[id]', params: { id: item.id } }} asChild>
+<Link href={`/item/${item.id}`} asChild>
 <Pressable>
 <ItemCard title={item.title} place={item.place} claimed={item.claimed} />
 </Pressable>
@@ -44,6 +63,15 @@ backgroundColor: '#f3f4f6',
 },
 count: {
 color: '#6b7280',
+marginBottom: 12,
+},
+search: {
+backgroundColor: '#ffffff',
+borderWidth: 1,
+borderColor: '#d1d5db',
+borderRadius: 8,
+padding: 12,
+fontSize: 16,
 marginBottom: 12,
 },
 button: {
