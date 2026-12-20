@@ -15,3 +15,21 @@
 **Q5.** The first number in `latitude, longitude` is the latitude and the second is the longitude. Latitude measures north-south position; longitude measures east-west position.
 
 **Q6.** The share sheet offers apps available on the device that accept text sharing, such as Messages, email, WhatsApp, Bluetooth, or another installed sharing app. An item without a location has no `latitude` and `longitude`, so the app does not render the map link.
+
+**Q7.** The app shows `Location access was refused.` in an alert and does not crash or set coordinates. The permission check in `useMyLocation()` handles it:
+
+```tsx
+const { status } = await Location.requestForegroundPermissionsAsync();
+if (status !== 'granted') {
+  Alert.alert('Location access was refused.');
+  return;
+}
+```
+
+## Final Questions
+
+**1.** `npx expo install` chooses package versions compatible with the installed Expo SDK. `npm install` installs a package without resolving it against the Expo SDK compatibility matrix.
+
+**2.** The app requests permission because the camera and location can access sensitive personal data. A permission gives the user control and allows the app to use the device feature only when granted.
+
+**3.** This app can use the device camera/photo library and access the foreground location or native sharing/maps apps. A normal website can usually do less easily because it has browser permission and platform restrictions.
